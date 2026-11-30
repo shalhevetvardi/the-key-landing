@@ -2797,7 +2797,7 @@ html:not(.is-personal) [data-personal-only]{display:none !important}
          לרשום שאם הם רוצים לראות עוד, שילחצו ואז יפתח עוד... אני לא רוצה
          שזה יהפוך להיות סקשן ארוך מדי."* הכרטיסים שבפנים בנויים באותה
          מבנה בדיוק, רק בלי צילום-הודעה (ר' ההערה על שער-השפה למטה). -->
-    <button class="proof-more__btn" type="button" aria-expanded="false" aria-controls="proof-more">רוצים לראות עוד ארבעה משרדים?</button>
+    <button class="proof-more__btn" type="button" aria-expanded="false" aria-controls="proof-more">רוצים לראות עוד שלושה משרדים?</button>
     <div class="proof-more" id="proof-more" hidden>
       <div class="proof-grid">
         <article class="proof-card" style="--pc:#f1e086">
@@ -3627,7 +3627,7 @@ html:not(.is-personal) [data-personal-only]{display:none !important}
       var open = more.hasAttribute('hidden');
       if (open) more.removeAttribute('hidden'); else more.setAttribute('hidden', '');
       moreBtn.setAttribute('aria-expanded', String(open));
-      moreBtn.textContent = open ? 'לסגור' : 'רוצים לראות עוד ארבעה משרדים?';
+      moreBtn.textContent = open ? 'לסגור' : 'רוצים לראות עוד שלושה משרדים?';
     });
   }
 

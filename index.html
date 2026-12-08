@@ -2162,6 +2162,7 @@ html:not(.is-personal) [data-personal-only]{display:none !important}
 /* מבצע יום הבחירות: שורה עם hidden נשארת מוסתרת גם אם מישהו יוסיף לה display. */
 [data-round-promo][hidden]{display:none !important}
 [data-promo-hide][hidden]{display:none !important}
+[data-hide-nodisc][hidden]{display:none !important}
 /* סבב 3 (06-11-2026, הכרעת שלהבת, מוקאפ ד1): פס אדום "סבב אחרון במחיר הנוכחי · 15 מקומות בלבד" בראש תיבת המחיר
    ובראש סקשן הסיום, והמספר הגדול הוא מה שמשלמים (5,900 ₪, מ-13-11-2026). מוצג רק בסבב 3, עד הסגירה (ר' renderPromo). */
 .price__alarm{margin:-26px -24px 18px;padding:12px 12px;border-radius:18px 18px 0 0;background:#E0303F;color:#fff;font-weight:900;font-size:clamp(18px,4.6vw,21px);line-height:1.25;letter-spacing:-.2px}
@@ -2314,7 +2315,7 @@ html:not(.is-personal) [data-personal-only]{display:none !important}
         <img src="assets/hamiftach-lockup-white.svg" alt="המפתח למשרד ה-AI · אִימפּרוּב" />
       </div>
       <!-- רק למי שנכנס מהקישור האישי, אחרי הפתיחה (is-personal). ר' key-launch-js. -->
-      <p class="hero-perk" data-personal-only>ההטבה של 1,000 ₪ שמורה לך</p>
+      <p class="hero-perk" data-personal-only data-hide-nodisc>ההטבה שלך שמורה לך</p>
 
       <h1>משרד AI שעובד בשבילכם.<br /><span class="accent">ואתם בונים אותו</span>, בקצב שלכם.</h1>
 
@@ -3120,7 +3121,7 @@ html:not(.is-personal) [data-personal-only]{display:none !important}
 </section>
 
 
-<!-- סקשן 8 - מה כלול והמחיר. 6,900 הוא הנקוב (מ-13-11-2026), ו-5,900 הוא המחיר עם הטבה של 1,000. -->
+<!-- סקשן 8 - מה כלול והמחיר. 6,900 הוא המחיר. אין הטבה קבועה (הכרעת שלהבת, 08-12-2026): הנחה של סבב מוגדרת רק ב-PROMO_ROUND. -->
 <section class="price" id="price">
   <div class="wrap">
     <!-- 17-10-2026 (הערה 86): סרטון ההסבר בראש חלק המחיר, מעל "מה נכנס פנימה". הפרקים בתוך הנגן של Vimeo עצמו. -->
@@ -3146,7 +3147,6 @@ html:not(.is-personal) [data-personal-only]{display:none !important}
       <div class="price__box" id="price-box">
         <div class="price__alarm" data-round-promo hidden>מחיר מיוחד ליום ההולדת&nbsp;שלי<small>20 מקומות בלבד</small></div>
         <p class="price__num"><span data-promo-hide>6,900 ₪</span><span data-round-promo hidden>5,700 ₪</span></p>
-        <p class="price__was" data-promo-hide><span class="promo-nw"><b>5,900 ₪</b></span> <span class="promo-nw">עם הטבה של 1,000 ₪</span></p>
         <p class="price__was price__was--big" data-round-promo hidden><span class="promo-nw">במקום <s>6,900 ₪</s></span></p>
         <p class="price__pay">עד <b>12 תשלומים</b></p>
         <p class="price__anchor">כולל את חומרי התוכנית המלאים, ובמתנה: שני שיעורים אישיים עם המנטור/ית</p>
@@ -3161,14 +3161,14 @@ html:not(.is-personal) [data-personal-only]{display:none !important}
           <span class="cd__u"><b class="cd__n" data-u="m">--</b><span class="cd__l">דקות</span></span>
           <span class="cd__u"><b class="cd__n" data-u="s">--</b><span class="cd__l">שניות</span></span>
         </div>
-          <p class="launch__limit">מספר המקומות בסבב מוגבל. <span data-campaign-html="מי שנרשם עכשיו מקבל הודעה ברגע שההרשמה נפתחת, עם קוד הנחה<span data-amount></span> לסבב. ההנחה תקפה לזמן מוגבל.">מי שנרשם עכשיו מקבל הטבה של 1,000 ₪, ובשעת הפתיחה קישור אישי ישר לתשלום.</span></p>
+          <p class="launch__limit">מספר המקומות בסבב מוגבל. <span data-campaign-html="מי שנרשם עכשיו מקבל הודעה ברגע שההרשמה נפתחת, עם קוד הנחה<span data-amount></span> לסבב. ההנחה תקפה לזמן מוגבל." data-nodisc-html="מי שנרשם עכשיו מקבל הודעה ברגע שההרשמה נפתחת.">מי שנרשם עכשיו מקבל בשעת הפתיחה קישור אישי ישר לתשלום.</span></p>
           <button class="btn price__cta" type="button" data-launch-open>הרשמה מקדימה</button>
           <p class="price__calm">ההרשמה לא מחייבת לקנות.</p>
         </div>
         <div data-post>
-        <p class="price__benefit" data-campaign-html="יש הנחה<span data-amount></span> לכל מי שנרשם בסבב.<br />הקוד <b>מחכה לכם בפנים</b>, והוא תקף <b>עד שההרשמה נסגרת</b>." data-personal-html="&lt;b&gt;הטבה של 1,000 ₪ שמורה לך.&lt;/b&gt; היא נכנסת לבד בתשלום, ונשמרת לך עד שההרשמה נסגרת.">רוצים הטבה של 1,000 ₪?<br />היא <b>מחכה לכם בפנים</b>, ונשמרת לכם <b>עד שההרשמה נסגרת</b>.</p>
-        <a class="btn price__cta" href="מסך-ההטבה.html">לראות את ההטבה ולהתחיל</a>
-        <p class="price__calm" data-personal-html="אפשר לחלק עד 12 תשלומים.">לחיצה לא מחייבת - קודם רואים את ההטבה.</p>
+        <p class="price__benefit" data-hide-nodisc data-campaign-html="יש הנחה<span data-amount></span> לכל מי שנרשם בסבב.<br />הקוד <b>מחכה לכם בפנים</b>, והוא תקף <b>עד שההרשמה נסגרת</b>." data-personal-html="&lt;b&gt;ההטבה שלך שמורה לך.&lt;/b&gt; היא נכנסת לבד בתשלום, ונשמרת לך עד שההרשמה נסגרת.">יש הטבה לכל מי שנרשם בסבב.<br />היא <b>מחכה לכם בפנים</b>, ונשמרת לכם <b>עד שההרשמה נסגרת</b>.</p>
+        <a class="btn price__cta" href="מסך-ההטבה.html" data-label-nodisc="להמשיך ולהתחיל">לראות את ההטבה ולהתחיל</a>
+        <p class="price__calm" data-personal-html="אפשר לחלק עד 12 תשלומים." data-nodisc-html="לחיצה לא מחייבת.">לחיצה לא מחייבת - קודם רואים את ההטבה.</p>
         </div>
         <div class="launch" data-extra>
           <p class="launch__kicker"><span class="x-l">הסבב <span data-round-ord>הראשון</span> התמלא.</span> <span class="x-l">שלהבת פותחת עוד <span data-extra-seats>5</span> מקומות <span data-extra-when>היום ב-17:00</span>.</span></p>
@@ -3312,7 +3312,7 @@ html:not(.is-personal) [data-personal-only]{display:none !important}
   <div class="wrap">
     <h2>מתי מתחילים?</h2>
     <div data-pre>
-      <p><span data-launch-day>במוצאי שבת</span><span data-launch-when-sep>, </span><span data-launch-when></span>. מספר המקומות מוגבל, <span data-campaign-html="ומי שנרשם מראש מקבל הודעה ברגע שההרשמה נפתחת, עם קוד הנחה<span data-amount></span> לסבב.">ומי שנרשם מראש מקבל הטבה של 1,000 ₪ וקישור אישי ישר לתשלום.</span></p>
+      <p><span data-launch-day>במוצאי שבת</span><span data-launch-when-sep>, </span><span data-launch-when></span>. מספר המקומות מוגבל, <span data-campaign-html="ומי שנרשם מראש מקבל הודעה ברגע שההרשמה נפתחת, עם קוד הנחה<span data-amount></span> לסבב." data-nodisc-html="ומי שנרשם מראש מקבל הודעה ברגע שההרשמה נפתחת.">ומי שנרשם מראש מקבל בשעת הפתיחה קישור אישי ישר לתשלום.</span></p>
       <div class="cd" data-cd role="timer" aria-hidden="true">
           <span class="cd__u cd__u--d"><b class="cd__n" data-u="d">-</b><span class="cd__l">ימים</span></span>
           <span class="cd__u"><b class="cd__n" data-u="h">--</b><span class="cd__l">שעות</span></span>
@@ -3325,9 +3325,9 @@ html:not(.is-personal) [data-personal-only]{display:none !important}
     <div data-post>
     <p>נרשמים, נכנסים לאזור האישי, ומתחילים מהשיעור הראשון - מיד.</p>
     <p class="final__price" data-round-promo hidden><b>5,700 ₪</b> במקום 6,900 ₪. אפשר לחלק עד 12 תשלומים.</p>
-    <p class="final__price" data-promo-hide data-personal-html="ההטבה של 1,000 ₪ שמורה לך, ונכנסת לבד בתשלום. אפשר לחלק עד 12 תשלומים.">6,900 ₪. בקישור מטה מחכה לכם הטבת הרשמה של 1,000 ₪, ואז 5,900 ₪. אפשר לחלק עד 12 תשלומים.</p>
+    <p class="final__price" data-promo-hide>6,900 ₪. אפשר לחלק עד 12 תשלומים.</p>
     <a class="btn" href="מסך-ההטבה.html">אני רוצה להתחיל</a>
-    <p class="final__calm" data-campaign-html="לחיצה לא מחייבת. ההנחה תקפה עד שההרשמה נסגרת." data-personal-html="ההטבה נשמרת לך עד שההרשמה נסגרת.">לחיצה לא מחייבת. ההטבה נשמרת לכם עד שההרשמה נסגרת.</p>
+    <p class="final__calm" data-campaign-html="לחיצה לא מחייבת. ההנחה תקפה עד שההרשמה נסגרת." data-personal-html="ההטבה נשמרת לך עד שההרשמה נסגרת." data-nodisc-html="לחיצה לא מחייבת.">לחיצה לא מחייבת. ההטבה נשמרת לכם עד שההרשמה נסגרת.</p>
     <p class="final__help">נתקעת בהרשמה? <a href="https://wa.me/972559397247?text=%D7%A0%D7%AA%D7%A7%D7%9C%D7%AA%D7%99%20%D7%91%D7%91%D7%A2%D7%99%D7%94%20%D7%91%D7%94%D7%A8%D7%A9%D7%9E%D7%94%20%D7%9C%D7%9E%D7%A4%D7%AA%D7%97" target="_blank" rel="noopener">אפשר לכתוב לנועם.</a></p>
 
     </div>
@@ -3350,7 +3350,7 @@ html:not(.is-personal) [data-personal-only]{display:none !important}
     <h2>זה לא מתאים לכולם, וזה בסדר</h2>
     <p>אם אתם יודעים על עצמכם שאתם צריכים מישהו שידחוף אתכם - תלכו על הטירונות סוכנים.</p>
     <p class="door__canon">אותו יעד. אותה שיטה. אותם כלים.<br />בטירונות, שלהבת לוקחת אתכם לשם. כאן, אתם לוקחים את עצמכם.</p>
-    <p class="door__compare">טירונות סוכנים - 10,700 ₪, עם קבוצה, מפגשים וליווי לאורך הדרך.<br />המפתח - 6,900 ₪, <span data-promo-hide>ובהטבה 5,900 ₪</span><span data-round-promo hidden>ובסבב הזה 5,700 ₪</span>, באותה שיטה, בקצב שלכם.</p>
+    <p class="door__compare">טירונות סוכנים - 10,700 ₪, עם קבוצה, מפגשים וליווי לאורך הדרך.<br />המפתח - 6,900 ₪<span data-round-promo hidden>, ובסבב הזה 5,700 ₪</span>, באותה שיטה, בקצב שלכם.</p>
     <a href="https://agent-course.aimprove.co.il/" target="_blank" rel="noopener">לדף של טירונות סוכנים</a>
     <p class="door__switch">התחלתם במפתח והבנתם שאתם צריכים מישהו שידחוף אתכם? בתוך חודש מהיום שהתחלתם לבנות אפשר לעבור לטירונות, והסכום ששילמתם על המפתח יקוזז - משלמים רק את ההפרש.</p>
   </div>
@@ -5079,7 +5079,7 @@ window.interdeal = {
     <button class="lw__x" type="button" data-lw-close>סגירה</button>
     <div class="lw__form-wrap">
       <h2 id="lw-title">הרשמה לסבב</h2>
-      <p class="lw__sub">ההרשמה נפתחת <span data-launch-day>במוצאי שבת</span><span data-launch-when-sep>, </span><span data-launch-when></span>, ומספר המקומות מוגבל. <span data-campaign-html="מי שנרשם עכשיו מקבל הודעה בוואטסאפ ובמייל ברגע שההרשמה נפתחת, עם קוד הנחה<span data-amount></span> לסבב.">מי שנרשם עכשיו מקבל הטבה של 1,000 ₪, ובשעת הפתיחה נשלח לו בוואטסאפ ובמייל קישור אישי לדף, שממנו ממשיכים ישר לתשלום עם ההנחה.</span></p>
+      <p class="lw__sub">ההרשמה נפתחת <span data-launch-day>במוצאי שבת</span><span data-launch-when-sep>, </span><span data-launch-when></span>, ומספר המקומות מוגבל. <span data-campaign-html="מי שנרשם עכשיו מקבל הודעה בוואטסאפ ובמייל ברגע שההרשמה נפתחת, עם קוד הנחה<span data-amount></span> לסבב." data-nodisc-html="מי שנרשם עכשיו מקבל הודעה בוואטסאפ ובמייל ברגע שההרשמה נפתחת.">מי שנרשם עכשיו מקבל בשעת הפתיחה, בוואטסאפ ובמייל, קישור אישי לדף, שממנו ממשיכים ישר לתשלום.</span></p>
       <form id="lw-form" novalidate>
         <div class="lw__f" id="lw-f-name">
           <label for="lw-name">איך קוראים לך?</label>
@@ -5110,23 +5110,23 @@ window.interdeal = {
           <label for="lw-consent">אני מאשר/ת לקבל מאִימפּרוּב עדכונים, הצעות ודיוור במייל ובוואטסאפ. אפשר להסיר בכל רגע.</label>
         </div>
         <p class="lw__e" style="margin-inline-start:30px">בלי האישור הזה אי אפשר לשלוח לך את ההודעה על פתיחת הסבב.</p>
-        <button class="lw__submit" type="submit" data-lw-main><span data-campaign-html="תודיעו לי כשההרשמה נפתחת">לשמור לי את ההטבה</span></button>
+        <button class="lw__submit" type="submit" data-lw-main>תודיעו לי כשההרשמה נפתחת</button>
         <!-- "זה המייל שלך?" (17-10-2026, הכרעת שלהבת): לפני השליחה מציגים את המייל שוב, בגדול,
              כדי שטעות תיתפס כשהיא כבר לא באמצע הקלדה. -->
         <div class="lw__confirm" id="lw-confirm" hidden>
           <h3>זה המייל שלך?</h3>
-          <p><span data-campaign-html="לכאן נשלח לך הודעה עם קוד ההנחה:">לכאן נשלח לך את הקישור האישי ואת ההטבה:</span></p>
+          <p><span data-campaign-html="לכאן נשלח לך הודעה עם קוד ההנחה:" data-nodisc-html="לכאן נשלח לך הודעה כשההרשמה נפתחת:">לכאן נשלח לך את הקישור האישי:</span></p>
           <p class="lw__confirm-mail" id="lw-confirm-mail" dir="ltr"></p>
           <button class="lw__submit" type="button" data-lw-yes>כן, זה המייל שלי</button>
           <button class="lw__fix" type="button" data-lw-fix>לתקן את המייל</button>
         </div>
         <p class="lw__err" id="lw-err" role="alert"></p>
-        <p class="lw__fine">הפרטים משמשים לשליחת ההטבה, להודעה על פתיחת הסבב ולעדכונים מאִימפּרוּב. <a href="https://aimprove.co.il/privacy-policy/" target="_blank" rel="noopener">מדיניות הפרטיות</a></p>
+        <p class="lw__fine">הפרטים משמשים להודעה על פתיחת הסבב ולעדכונים מאִימפּרוּב. <a href="https://aimprove.co.il/privacy-policy/" target="_blank" rel="noopener">מדיניות הפרטיות</a></p>
       </form>
     </div>
     <div class="lw__done" hidden>
-      <h2 tabindex="-1"><span data-campaign-html="נרשמת, ונעדכן אותך">ההטבה שמורה לך</span></h2>
-      <p><span data-campaign-html="נעדכן אותך בוואטסאפ ובמייל כשההרשמה נפתחת, ">ברגע שההרשמה נפתחת, </span><span data-launch-day>במוצאי שבת</span><span data-launch-when-sep>, </span><span data-launch-when></span><span data-campaign-html=", עם קוד ההנחה של הסבב.">, נשלח לך בוואטסאפ ובמייל קישור אישי לדף. ממנו ממשיכים ישר לתשלום עם הנחה של 1,000 ₪, בלי למלא פרטים שוב.</span></p>
+      <h2 tabindex="-1">נרשמת, ונעדכן אותך</h2>
+      <p><span data-campaign-html="נעדכן אותך בוואטסאפ ובמייל כשההרשמה נפתחת, ">ברגע שההרשמה נפתחת, </span><span data-launch-day>במוצאי שבת</span><span data-launch-when-sep>, </span><span data-launch-when></span><span data-campaign-html=", עם קוד ההנחה של הסבב." data-nodisc-html=".">, נשלח לך בוואטסאפ ובמייל קישור אישי לדף. ממנו ממשיכים ישר לתשלום, בלי למלא פרטים שוב.</span></p>
       <p class="lw__again" hidden>הפרטים שלך כבר שמורים אצלנו. <a href="#" data-lw-again>לרשום פרטים אחרים</a></p>
       <button class="lw__submit" type="button" data-lw-close>חזרה לדף</button>
     </div>
@@ -5163,10 +5163,16 @@ window.interdeal = {
      ההדלקה היא בשדה "סוג ההטבה" בטבלת סבבי המפתח, בלי לשנות את הדף. */
   function modeOf(v) { v = String(v == null ? '' : v).trim(); return (v === 'personal' || v === 'קודים אישיים') ? 'personal' : 'campaign'; }
   var benefitMode = modeOf(ROUND && ROUND.mode);
-  /* סכום ההנחה בנוסחי הקמפיין (הכרעת שלהבת, 29-10-2026: תמיד 1,000 ₪). שינוי כאן מעדכן את כל הנוסחים. אותו ערך גם ב-CAMPAIGN_AMOUNT
-     שבמסך-ההטבה.html. */
-  /* סבב 5 (08-12-2026, שלהבת): 1,200 ₪ עד שההרשמה נסגרת (20-12-2026 21:00 שעון ישראל), ומאז לבד שוב 1,000 ₪. */
-  var CAMPAIGN_AMOUNT = Date.now() < Date.parse('2026-12-20T19:00:00Z') ? '1,200 ₪' : '1,000 ₪';
+  /* ⛔ אין הטבה קבועה (הכרעת שלהבת, 08-12-2026: "אני לא רוצה שאנשים יראו אוטומטית כל פעם שיש הנחה של 1,000 ₪... כשהמחיר עולה
+     הוא עולה, ולפני כל סבב אני מחליטה כמה הנחה לתת הפעם"). המחיר הוא 6,900 ₪, וסבב מקבל הנחה רק אם שלהבת הגדירה לו PROMO
+     (PROMO_ROUND / PROMO_END / data-round-promo) וסכום ב-CAMPAIGN_AMOUNT. בלי הגדרה כזו CAMPAIGN_AMOUNT ריק, והדף לא מציג שום
+     סכום הנחה, הטבה או הבטחה לה (data-nodisc-html / data-hide-nodisc / data-label-nodisc). אותו כלל במסך-ההטבה.html.
+     סבב 5 (08-12-2026): 1,200 ₪ הנחה עד שההרשמה נסגרת (20-12-2026 21:00 שעון ישראל), ואחריו חוזרים ל-6,900 ₪ בלי הנחה.
+     סבב חדש עם הנחה = לעדכן PROMO_ROUND, PROMO_END, הסכום כאן, ואת שורות ה-data-round-promo. */
+  var PROMO_ROUND = 5;
+  var PROMO_END = Date.parse('2026-12-20T19:00:00Z');
+  function campaignAmount() { return (ROUND && ROUND.n === PROMO_ROUND && Date.now() < PROMO_END) ? '1,200 ₪' : ''; }
+  var CAMPAIGN_AMOUNT = campaignAmount();
   var LAUNCH_AT  = (ROUND && ROUND.openAt) || '2026-10-17T21:00:00+03:00';
   var SIGNUP_URL = 'https://r.aimprove.co.il/api/maftecha-launch';
   /* 19-10-2026 (שלהבת): "להירשם לסבב" ולא "להירשם להשקה", כי מאז ההשקה כל פתיחה היא סבב. */
@@ -5193,7 +5199,7 @@ window.interdeal = {
      במצב הזה. מפתח שהשרת לא מכיר = חוזרים למצב הרגיל ולמסך ההטבה. */
   var REDEEM_URL = 'https://r.aimprove.co.il/api/maftecha-redeem';
   var KEY_STORE = 'maftecha_key_token';
-  var PERSONAL_LABEL = 'להמשיך לתשלום עם ההטבה';
+  var PERSONAL_LABEL = 'להמשיך לתשלום';
   var personalKey = '';
   /* 17-10-2026 (שלהבת, ערב הפתיחה): "הקוד צריך להוביל ישר לדף התשלום עם ההנחה בפנים". מי שנכנס עם הקישור האישי
      (?k= בכתובת, לא מפתח שנשמר במכשיר) מועבר לבד לקופה, בלי ללחוץ על כפתור: אחרי שמצב ההרשמה נבדק (סבב סגור =
@@ -5328,15 +5334,19 @@ window.interdeal = {
   var ctas = all('a.btn[href="#price"]');
   var buyLinks = all('a[href^="מסך-ההטבה.html"]');
   buyLinks.forEach(function (a) { a.setAttribute('data-label', a.textContent); });
+  function buyLabel(a) { return (!CAMPAIGN_AMOUNT && a.hasAttribute('data-label-nodisc')) ? a.getAttribute('data-label-nodisc') : a.getAttribute('data-label'); }
   var textEls = all('[data-personal-html],[data-campaign-html]');
   textEls.forEach(function (el) { el.setAttribute('data-orig-html', el.innerHTML); });
   var personalNow = false;
   /* הטקסט של כל רכיב לפי המצב: קמפיין ← data-campaign-html, אישי עם מפתח ← data-personal-html, אחרת המקור. */
   function applyTexts() {
-    all('[data-personal-html],[data-campaign-html]').forEach(function (el) {
+    CAMPAIGN_AMOUNT = campaignAmount();
+    all('[data-hide-nodisc]').forEach(function (el) { el.hidden = !CAMPAIGN_AMOUNT; });
+    all('[data-personal-html],[data-campaign-html],[data-nodisc-html]').forEach(function (el) {
       var h = el.getAttribute('data-orig-html');
       if (h === null) { h = el.innerHTML; el.setAttribute('data-orig-html', h); }
-      if (benefitMode === 'campaign' && el.hasAttribute('data-campaign-html')) h = el.getAttribute('data-campaign-html');
+      if (!CAMPAIGN_AMOUNT && el.hasAttribute('data-nodisc-html')) h = el.getAttribute('data-nodisc-html');
+      else if (benefitMode === 'campaign' && el.hasAttribute('data-campaign-html')) h = el.getAttribute('data-campaign-html');
       else if (benefitMode === 'personal' && personalNow && el.hasAttribute('data-personal-html')) h = el.getAttribute('data-personal-html');
       if (el.innerHTML !== h) el.innerHTML = h;
     });
@@ -5368,8 +5378,6 @@ window.interdeal = {
      השורה יורדת גם בדף שנשאר פתוח. */
   /* סבב 5 (08-12-2026, הכרעת שלהבת): 5,700 ₪ במקום 6,900 ₪, הנחה של 1,200 ₪, 20 מקומות, 14-12 21:00 עד 20-12 21:00 שעון ישראל.
      נפתח ביום ההולדת של שלהבת, ולכן בתיבת המחיר ובראש הסיום: "מחיר מיוחד ליום ההולדת שלי". */
-  var PROMO_ROUND = 5;
-  var PROMO_END = Date.parse('2026-12-20T19:00:00Z');
   var promoEls = all('[data-round-promo]');
   var promoShown = null;
   function renderPromo() {
@@ -5386,10 +5394,11 @@ window.interdeal = {
     root.classList.toggle('is-extra', extraPending && !isClosed);
     var personal = benefitMode === 'personal' && !!personalKey && on && !isClosed && !extraPending;
     root.classList.toggle('is-personal', personal);
+    CAMPAIGN_AMOUNT = campaignAmount();
     ctas.forEach(function (a) {
       a.textContent = isClosed ? NEXT_LABEL : extraPending ? extraLabel : (on ? (personal ? PERSONAL_LABEL : a.getAttribute('data-label')) : PRE_LABEL);
     });
-    buyLinks.forEach(function (a) { a.textContent = personal ? PERSONAL_LABEL : a.getAttribute('data-label'); });
+    buyLinks.forEach(function (a) { a.textContent = personal ? PERSONAL_LABEL : buyLabel(a); });
     personalNow = personal;
     applyTexts();
     renderPromo();
@@ -5608,7 +5617,7 @@ window.interdeal = {
     '#lw-form .lw__submit': 'תודיעו לי כשהסבב הבא נפתח',
     '#lw-confirm p': 'לכאן נשלח לך הודעה כשהסבב הבא נפתח:',
     '.lw__done h2': 'נרשמת לסבב הבא',
-    '.lw__done p:not(.lw__again)': 'כשהסבב הבא ייפתח, נשלח לך הודעה בוואטסאפ ובמייל עם ' + (benefitMode === 'campaign' ? 'קוד ההנחה.' : 'הקישור.')
+    '.lw__done p:not(.lw__again)': 'כשהסבב הבא ייפתח, נשלח לך הודעה בוואטסאפ ובמייל' + (benefitMode === 'campaign' ? '.' : ', עם הקישור.')
   }; }
   var origHtml = {};
   /* מצב "מקומות נוספים" (19-10-2026): אותו טופס הרשמה כמו בהשקה (נשמר כ-launch), עם הסבר על הפתיחה. */
@@ -5616,8 +5625,8 @@ window.interdeal = {
     return {
       '#lw-title': benefitMode === 'campaign' ? 'הרשמה לפתיחה' : 'קישור אישי לפתיחה',
       '.lw__sub': 'הסבב ' + roundOrd + ' התמלא. שלהבת פותחת עוד ' + (extraSeatsN || '') + ' מקומות ' + extraWhenTxt + '. משאירים פרטים, ובשעת הפתיחה ' +
-        (benefitMode === 'campaign' ? 'נעדכן אותך, עם קוד ההנחה' + (CAMPAIGN_AMOUNT ? ' של ' + CAMPAIGN_AMOUNT : '') + '.' : 'נשלח לך קישור אישי עם ההטבה של 1,000 ₪.'),
-      '.lw__done p:not(.lw__again)': 'בשעת הפתיחה, ' + extraWhenTxt + ', ' + (benefitMode === 'campaign' ? 'נעדכן אותך, עם קוד ההנחה.' : 'נשלח לך קישור אישי עם ההטבה.')
+        (benefitMode === 'campaign' ? 'נעדכן אותך' + (CAMPAIGN_AMOUNT ? ', עם קוד ההנחה של ' + CAMPAIGN_AMOUNT : '') + '.' : 'נשלח לך קישור אישי.'),
+      '.lw__done p:not(.lw__again)': 'בשעת הפתיחה, ' + extraWhenTxt + ', ' + (benefitMode === 'campaign' ? 'נעדכן אותך' + (campaignAmount() ? ', עם קוד ההנחה' : '') + '.' : 'נשלח לך קישור אישי.')
     };
   }
   function setMode(m) {

@@ -6,7 +6,7 @@
 <link rel="icon" type="image/svg+xml" href="assets/cat-icon.svg" />
 <link rel="icon" type="image/png" sizes="32x32" href="assets/cat-icon-32.png" />
 <link rel="apple-touch-icon" href="assets/cat-icon-180.png" />
-<title>ההטבה שלך · המפתח · אִימפּרוּב</title>
+<title>ההרשמה · המפתח · אִימפּרוּב</title>
 <meta name="robots" content="noindex" />
 <script>
 /* ── עד ההשקה אין כאן מה לתפוס (16-10-2026) ──
@@ -293,7 +293,7 @@ body.is-closed #personal-view,body.is-closed #campaign-view,body.is-closed #st-l
   <div class="wrap">
     <div class="card">
 
-      <div id="st-loading" role="status"><p>טוענים את ההטבה...</p></div>
+      <div id="st-loading" role="status"><p>טוענים...</p></div>
 
       <!-- מצב "קודים אישיים": הטופס והנוסח כמו שהיו, בלי שינוי. -->
       <div id="personal-view">
@@ -402,7 +402,7 @@ body.is-closed #personal-view,body.is-closed #campaign-view,body.is-closed #st-l
           <p class="after-pay" id="c-after">ההנחה תקפה בסבב הזה בלבד, ומספר המקומות מוגבל.</p>
         </div>
         <div id="c-fail" role="status" hidden>
-          <h2>לא הצלחנו לטעון את ההטבה</h2>
+          <h2>לא הצלחנו לטעון את הדף</h2>
           <p>אפשר לרענן את הדף בעוד רגע.</p>
         </div>
       </div>
@@ -470,10 +470,16 @@ body.is-closed #personal-view,body.is-closed #campaign-view,body.is-closed #st-l
   /* ── שני מצבי הטבה (29-10-2026) ──
      mode מ-/api/maftecha-status: "personal" / "קודים אישיים" = הטופס כמו שהיה. כל ערך אחר או חסר = "campaign". */
   function modeOf(v) { v = String(v == null ? '' : v).trim(); return (v === 'personal' || v === 'קודים אישיים') ? 'personal' : 'campaign'; }
-  /* סכום ההנחה בנוסחי הקמפיין (הכרעת שלהבת, 29-10-2026: תמיד 1,000 ₪). אותו ערך ב-CAMPAIGN_AMOUNT שבדף המפתח. */
-  /* סבב 5 (08-12-2026, שלהבת): 1,200 ₪ עד שההרשמה נסגרת (20-12-2026 21:00 שעון ישראל), ומאז לבד שוב 1,000 ₪. */
-  var CAMPAIGN_AMOUNT = Date.now() < Date.parse('2026-12-20T19:00:00Z') ? '1,200 ₪' : '1,000 ₪';
-  (function () { var h = document.querySelector('[data-benefit-amount]'); if (h) h.textContent = CAMPAIGN_AMOUNT; })();
+  /* ⛔ אין הטבה קבועה (הכרעת שלהבת, 08-12-2026: "אני לא רוצה שאנשים יראו אוטומטית כל פעם שיש הנחה של 1,000 ₪... כשהמחיר עולה
+     הוא עולה, ולפני כל סבב אני מחליטה כמה הנחה לתת הפעם"). המחיר 6,900 ₪, וסבב מקבל הנחה רק אם שלהבת הגדירה לו כאן
+     PROMO_ROUND + PROMO_END + סכום (אותו ערך כמו בדף המפתח, index.html). בלי הגדרה כזו הסכום ריק, וגם קוד שהשרת מחזיר לא מוצג:
+     המסך אומר רק "ההרשמה פתוחה" וכפתור תשלום, בלי הנחה ובלי הבטחת הטבה.
+     סבב 5 (08-12-2026): 1,200 ₪ הנחה עד שההרשמה נסגרת (20-12-2026 21:00 שעון ישראל). */
+  var PROMO_ROUND = 5;
+  var PROMO_END_ROUND = Date.parse('2026-12-20T19:00:00Z');
+  function amountOf(d) { return (d && d.round && d.round.n === PROMO_ROUND && Date.now() < PROMO_END_ROUND) ? '1,200 ₪' : ''; }
+  var CAMPAIGN_AMOUNT = '';
+  function setBenefitAmount() { var h = document.querySelector('[data-benefit-amount]'); if (h) h.textContent = CAMPAIGN_AMOUNT; }
   var ORD = ['', 'הראשון', 'השני', 'השלישי', 'הרביעי', 'החמישי', 'השישי', 'השביעי', 'השמיני', 'התשיעי', 'העשירי'];
   var PREVIEW_CLOSED = /[?&]launch=closed(&|$)/.test(location.search);
   var curKey = '';
@@ -513,8 +519,10 @@ body.is-closed #personal-view,body.is-closed #campaign-view,body.is-closed #st-l
   }
   function keyOf(d) {
     if (d.open === false) return 'closed';
-    if (modeOf(d.mode !== undefined ? d.mode : (d.round ? d.round.mode : undefined)) === 'personal') return 'personal';
-    var c = cleanCode(d.campaignCode);
+    CAMPAIGN_AMOUNT = amountOf(d);
+    setBenefitAmount();
+    if (CAMPAIGN_AMOUNT && modeOf(d.mode !== undefined ? d.mode : (d.round ? d.round.mode : undefined)) === 'personal') return 'personal';
+    var c = CAMPAIGN_AMOUNT ? cleanCode(d.campaignCode) : '';
     return c ? 'code:' + c : 'open';
   }
   function fillAmounts() {
@@ -539,7 +547,7 @@ body.is-closed #personal-view,body.is-closed #campaign-view,body.is-closed #st-l
     if (key === 'closed') { showClosed(); renderPromo(); return true; }
     document.body.classList.remove('is-closed');
     if (key === 'personal') { setView('m-personal'); renderPromo(); if (!first) window.scrollTo(0, 0); return !first; }
-    var code = cleanCode(d.campaignCode);
+    var code = CAMPAIGN_AMOUNT ? cleanCode(d.campaignCode) : '';
     var has = !!code;
     document.getElementById('c-gift').hidden = !has;
     document.getElementById('c-code-part').hidden = !has;

@@ -3145,7 +3145,7 @@ html:not(.is-personal) [data-personal-only]{display:none !important}
       </ul>
 
       <div class="price__box" id="price-box">
-        <div class="price__alarm" data-round-promo hidden>מחיר מיוחד ליום ההולדת&nbsp;שלי<small>20 מקומות בלבד</small></div>
+        <div class="price__alarm" data-round-promo hidden>מחיר מיוחד לסוף&nbsp;השנה<small>10 מקומות נוספים בלבד</small></div>
         <p class="price__num"><span data-promo-hide>6,900 ₪</span><span data-round-promo hidden>5,700 ₪</span></p>
         <p class="price__was price__was--big" data-round-promo hidden><span class="promo-nw">במקום <s>6,900 ₪</s></span></p>
         <p class="price__pay">עד <b>12 תשלומים</b></p>
@@ -3308,7 +3308,7 @@ html:not(.is-personal) [data-personal-only]{display:none !important}
 <!-- סקשן 9 - CTA יחיד. מוביל להרשמה, לא ישירות לתשלום.
      אחריה: קישור-מימוש לאימפרוב סטודיו. ר' ההערה ב-CSS. -->
 <section class="final">
-  <div class="final__alarm" data-round-promo hidden>מחיר מיוחד ליום ההולדת&nbsp;שלי<small>20 מקומות בלבד</small></div>
+  <div class="final__alarm" data-round-promo hidden>מחיר מיוחד לסוף&nbsp;השנה<small>10 מקומות נוספים בלבד</small></div>
   <div class="wrap">
     <h2>מתי מתחילים?</h2>
     <div data-pre>
@@ -5167,10 +5167,10 @@ window.interdeal = {
      הוא עולה, ולפני כל סבב אני מחליטה כמה הנחה לתת הפעם"). המחיר הוא 6,900 ₪, וסבב מקבל הנחה רק אם שלהבת הגדירה לו PROMO
      (PROMO_ROUND / PROMO_END / data-round-promo) וסכום ב-CAMPAIGN_AMOUNT. בלי הגדרה כזו CAMPAIGN_AMOUNT ריק, והדף לא מציג שום
      סכום הנחה, הטבה או הבטחה לה (data-nodisc-html / data-hide-nodisc / data-label-nodisc). אותו כלל במסך-ההטבה.html.
-     סבב 5 (08-12-2026): 1,200 ₪ הנחה עד שההרשמה נסגרת (20-12-2026 21:00 שעון ישראל), ואחריו חוזרים ל-6,900 ₪ בלי הנחה.
+     סבב 5 (08-12-2026): 1,200 ₪ הנחה עד שההרשמה נסגרת (02-01-2027 21:00 שעון ישראל, אחרי ההארכה), ואחריו חוזרים ל-6,900 ₪ בלי הנחה.
      סבב חדש עם הנחה = לעדכן PROMO_ROUND, PROMO_END, הסכום כאן, ואת שורות ה-data-round-promo. */
   var PROMO_ROUND = 5;
-  var PROMO_END = Date.parse('2026-12-20T19:00:00Z');
+  var PROMO_END = Date.parse('2027-01-02T19:00:00Z');
   function campaignAmount() { return (ROUND && ROUND.n === PROMO_ROUND && Date.now() < PROMO_END) ? '1,200 ₪' : ''; }
   var CAMPAIGN_AMOUNT = campaignAmount();
   var LAUNCH_AT  = (ROUND && ROUND.openAt) || '2026-10-17T21:00:00+03:00';
@@ -5377,7 +5377,8 @@ window.interdeal = {
      או כשעברה שעת הסגירה של הסבב: 28-10-2026 ב-22:00 שעון ישראל. tick() בודק כל שנייה, ולכן
      השורה יורדת גם בדף שנשאר פתוח. */
   /* סבב 5 (08-12-2026, הכרעת שלהבת): 5,700 ₪ במקום 6,900 ₪, הנחה של 1,200 ₪, 20 מקומות, 14-12 21:00 עד 20-12 21:00 שעון ישראל.
-     נפתח ביום ההולדת של שלהבת, ולכן בתיבת המחיר ובראש הסיום: "מחיר מיוחד ליום ההולדת שלי". */
+     הוארך 29-12-2026 (הכרעת שלהבת): עוד 10 מקומות באותו מחיר, נפתחים 30-12 18:00, עד 02-01-2027 21:00 שעון ישראל.
+     בתיבת המחיר ובראש הסיום: "מחיר מיוחד לסוף השנה". */
   var promoEls = all('[data-round-promo]');
   var promoShown = null;
   function renderPromo() {

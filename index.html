@@ -5170,7 +5170,7 @@ window.interdeal = {
      סבב 5 (08-12-2026): 1,200 ₪ הנחה עד שההרשמה נסגרת (02-01-2027 21:00 שעון ישראל, אחרי ההארכה), ואחריו חוזרים ל-6,900 ₪ בלי הנחה.
      סבב חדש עם הנחה = לעדכן PROMO_ROUND, PROMO_END, הסכום כאן, ואת שורות ה-data-round-promo. */
   var PROMO_ROUND = 5;
-  var PROMO_END = Date.parse('2027-01-02T19:00:00Z');
+  var PROMO_END = Date.parse('2027-01-04T19:00:00Z');
   function campaignAmount() { return (ROUND && ROUND.n === PROMO_ROUND && Date.now() < PROMO_END) ? '1,200 ₪' : ''; }
   var CAMPAIGN_AMOUNT = campaignAmount();
   var LAUNCH_AT  = (ROUND && ROUND.openAt) || '2026-10-17T21:00:00+03:00';
